@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import * as THREE from "three";
 import { ArrowUp } from "lucide-react";
 import { NAV_ITEMS } from "./data/portfolioData";
@@ -8,6 +8,7 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
 import Contact from "./components/Contact";
+import Chatbot from "./components/Chatbot";
 import "./styles/portfolio.css";
 
 /* ------------------------------------------------------------------ */
@@ -191,7 +192,7 @@ function ScrollProgress() {
   return <div className="scroll-progress" ref={barRef} style={{ width: "100%", transform: "scaleX(0)" }} aria-hidden="true" />;
 }
 
-function BackToTop() {
+function BackToTop({ hidden = false }) {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     let raf;
@@ -218,7 +219,7 @@ function BackToTop() {
   return (
     <Magnetic
       as="button"
-      className={`back-to-top ${visible ? "visible" : ""}`}
+      className={`back-to-top ${visible && !hidden ? "visible" : ""}`}
       onClick={scrollToTop}
       aria-label="Back to top"
     >
@@ -232,6 +233,7 @@ function BackToTop() {
 /* ------------------------------------------------------------------ */
 export default function App() {
   const [active, setActive] = useState("hero");
+  const [chatOpen, setChatOpen] = useState(false);
 
   const handleNavigate = useCallback((id) => {
     const el = document.getElementById(id);
@@ -266,7 +268,8 @@ export default function App() {
       <Projects />
       <Experience />
       <Contact />
-      <BackToTop />
+      <BackToTop hidden={chatOpen} />
+      <Chatbot isOpen={chatOpen} onToggle={setChatOpen} />
     </div>
   );
 }
