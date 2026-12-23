@@ -292,12 +292,14 @@ export default function Chatbot({ isOpen, onToggle }) {
     });
   }, [messages, loading, streamingText, streamingId, error]);
 
-  // Auto-resize textarea height cleanly
+  // Auto-resize textarea height cleanly without showing a scrollbar for short input
   useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
+    const nextHeight = Math.min(el.scrollHeight, 120);
+    el.style.height = `${nextHeight}px`;
+    el.style.overflowY = el.scrollHeight > 120 ? "auto" : "hidden";
   }, [input]);
 
   const requestReply = useCallback(
