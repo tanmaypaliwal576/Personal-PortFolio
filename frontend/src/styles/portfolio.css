@@ -107,7 +107,7 @@ body {
 
 /* ---------- back to top ---------- */
 .back-to-top {
-  position: fixed; right: 26px; bottom: 26px; z-index: 45; width: 46px; height: 46px; border-radius: 50%;
+  position: fixed; right: 26px; bottom: 134px; z-index: 45; width: 46px; height: 46px; border-radius: 50%;
   background: var(--ink-panel-alt); border: 1px solid var(--line); color: var(--brass);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
   opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none;
@@ -117,7 +117,7 @@ body {
 .back-to-top:hover { border-color: var(--brass); background: var(--ink-panel-hi); }
 .back-to-top svg { transition: transform 0.25s ease; }
 .back-to-top:hover svg { transform: translateY(-2px); }
-@media (max-width: 860px) { .back-to-top { right: 16px; bottom: 16px; width: 40px; height: 40px; } }
+@media (max-width: 860px) { .back-to-top { right: 16px; bottom: 122px; width: 40px; height: 40px; } }
 
 /* ---------- reveal wipe (fires when scrolled into view) ---------- */
 .wipe-pending { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(14px); }
