@@ -564,8 +564,20 @@
   font-size: 13.5px;
   line-height: 1.4;
   resize: none;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
   outline: none;
   transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.chatbot-input::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chatbot-input::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
 }
 
 .chatbot-input::placeholder {
