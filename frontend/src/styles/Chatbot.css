@@ -632,8 +632,8 @@
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .chatbot-launcher {
-    right: 16px;
-    bottom: 68px;
+    right: calc(16px + env(safe-area-inset-right, 0px));
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     width: 44px;
     height: 44px;
     padding: 0;
@@ -645,10 +645,61 @@
   }
 
   .chatbot-panel {
-    right: 12px;
-    bottom: 68px;
-    width: calc(100vw - 24px);
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    width: min(390px, calc(100vw - 24px));
     height: min(520px, calc(100vh - 96px));
+    height: min(520px, calc(100dvh - 108px));
+  }
+
+  .chatbot-input {
+    font-size: 16px;
+    min-height: 40px;
+  }
+
+  .chatbot-send-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .chatbot-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chatbot-panel {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: min(540px, calc(100vh - 88px));
+    height: min(540px, calc(100dvh - 92px));
+    border-radius: 12px;
+  }
+
+  .chatbot-header {
+    padding: 12px 13px;
+  }
+
+  .chatbot-messages {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .chatbot-bubble {
+    max-width: 88%;
+    font-size: 14px;
+  }
+
+  .chatbot-chip {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .chatbot-composer {
+    padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
   }
 }
 
