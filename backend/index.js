@@ -19,7 +19,7 @@ app.use((req, res, next) => {
 });
 
 function getApiKey() {
-  return (process.env.AI_API_KEY || "").trim();
+  return (process.env.API || "").trim();
 }
 
 function sanitizeMessages(rawMessages) {
@@ -86,7 +86,7 @@ app.post("/api/chat", async (req, res) => {
     return res.status(503).json({
       error: "Chatbot is not configured yet.",
       code: "NOT_CONFIGURED",
-      hint: "Add AI_API_KEY in backend/.env and restart the backend server.",
+      hint: "Add API in backend/.env and restart the backend server.",
     });
   }
 
@@ -108,5 +108,5 @@ app.post("/api/chat", async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-  console.log(getApiKey() ? "Chatbot ready" : "Chatbot waiting for AI_API_KEY in backend/.env");
+  console.log(getApiKey() ? "Chatbot ready" : "Chatbot waiting for API in backend/.env");
 });
